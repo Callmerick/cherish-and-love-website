@@ -15,7 +15,7 @@ else:
     threading.Thread(target=server.serve_forever,daemon=True).start()
     base=f'http://127.0.0.1:{server.server_port}/{root.name}/'
 items={urlsplit(x['url']).path.strip('/')+'/':x for x in csv.DictReader((root/sys.argv[1]/'products.csv').open(encoding='utf-8-sig'))}
-paths=[urlsplit(x.text).path.lstrip('/') for x in ElementTree.parse(root/'sitemap.xml').iter('{*}loc')]
+paths=[urlsplit(x.text).path.lstrip('/') for x in ElementTree.parse(root/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
 assert len(set(paths))==62 and len(items)==46
 errors=[]; links=set(); count=0
 def error(msg):errors.append(str(msg));print('FAIL',str(msg)[:150],flush=True)

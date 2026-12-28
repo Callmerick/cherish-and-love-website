@@ -1,0 +1,38 @@
+@font-face{font-family:Questrial;src:url(../../fonts/questrial.woff2);font-display:swap}
+@font-face{font-family:Merriweather;src:url(../../fonts/merriweather.woff2);font-display:swap}
+.header.header{display:flex;flex-direction:column;position:relative;align-items:center}
+.header .header__heading-link{margin:0;padding:0}
+.header__heading-logo{width:120px;height:auto}
+.links{display:flex;gap:3rem;align-items:center;justify-content:center;padding:.8rem 0}
+.links a{color:rgb(var(--color-foreground));text-decoration:none}
+.links a:hover,.links a:focus{text-decoration:underline;text-underline-offset:.4rem}
+.phone{display:none}
+.poster{display:block;width:100%;height:auto;margin:1.6rem auto}
+main>.shopify-section .poster{max-height:75vh;object-fit:contain}
+main .poster.hero{width:90%;max-height:800px;height:clamp(360px,50vw,800px);object-fit:cover;object-position:center 50%;margin:0 auto}
+#catalog{margin-block:6rem;scroll-margin-top:3rem}
+#catalog h2{text-align:center}
+#catalog [hidden]{display:none!important}
+#catalog .product-grid{row-gap:3rem}
+.gallery button,dialog button{border:none;background:none;cursor:pointer;padding:0;color:inherit}
+.gallery img{display:block;width:100%;height:auto}
+.gallery .zoom{width:100%;cursor:zoom-in}
+.zoom img{max-height:75vh;object-fit:contain}
+.thumbs{display:flex;gap:.9rem;overflow:auto;padding:5px}
+.thumbs button{flex:0 0 20%}
+.thumbs img{aspect-ratio:1;object-fit:cover}
+.thumbs [aria-pressed=true]{outline:1px solid;outline-offset:2px}
+dialog{border:none;padding:0;max-width:95vw;max-height:95vh}
+dialog::backdrop{background:#21191599}
+dialog img{display:block;max-width:94vw;max-height:93vh;object-fit:contain}
+dialog button{position:absolute;right:8px;top:8px;background:white;font-size:32px;width:44px;height:44px;border-radius:50%}
+.footer__blocks-wrapper{justify-content:center}
+.footer__content-bottom-wrapper:empty,.footer__column--info:empty{display:none}
+@media(max-width:989px){
+.header>.links{display:none}
+.phone{display:block;position:absolute;left:2rem;top:50%;transform:translateY(-50%);z-index:5}
+.phone summary{font-size:24px;display:block;cursor:pointer;padding:6px}
+.phone nav{position:absolute;left:-2rem;top:100%;background:rgb(var(--color-background));width:100vw;padding:2rem;gap:1.6rem;flex-direction:column;box-shadow:0 10px 15px #0001}
+.header__heading-logo{width:95px}
+}
+@media(max-width:749px){.gallery{padding-inline:1.5rem}.product__media-wrapper{min-width:0}.thumbs button{flex-basis:18%}.product__description img{max-width:100%;height:auto}}
