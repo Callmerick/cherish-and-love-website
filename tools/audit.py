@@ -30,6 +30,7 @@ for path in paths:
         elif not url.startswith(('https://','mailto:')):broken.add(url)
     for ref in urls:
         url=urljoin(base+path,ref)
+        if url==base+path:continue
         if not url.startswith(base) or unquote(url[len(base):]) not in tracked:broken.add(url)
 print('Verified',len(paths),'pages and',n,'image elements')
 print('Unresolved',len(broken),sorted(broken)[:10])
