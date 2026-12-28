@@ -39,3 +39,7 @@ Keep the old hosting active until verification is complete. Do not change MX, SP
 2. Rebuild with `python tools/build.py ../source https://cherishandlovegifts.com/` to update social and canonical URLs, the error page and robots.txt. The sitemap already targets the final domain.
 3. Replace only conflicting web records. Set apex A records to 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153. Optional apex AAAA values are 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153 and 2606:50c0:8003::153. Point www via CNAME to callmerick.github.io without the repository path.
 4. Allow up to 24 hours for DNS propagation and additional time for certificate issuance. Enable Enforce HTTPS once available. Test both hostnames, deep links, email delivery, 404 handling and the sitemap before retiring the old host.
+
+### Transfer note
+
+The Google-hosted inline image below “Natural Brazil Amethyst” in the globally sourced crystals article was unavailable during the final transfer. A second amethyst image from the same store (images/SEOon_amethyst_centered_543dee33-594e-47eb-89c8-fdc5d202ef0c-1241f494.gif) is used in its place. Running the conversion from the full HTML capture and all five downloaded article images restores the original. The archive has 234 manifest images, four supplemental article photos and the responsive derivatives.
