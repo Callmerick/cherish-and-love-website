@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://callmerick.github.io/cherish-and-love-website/sitemap.xml
