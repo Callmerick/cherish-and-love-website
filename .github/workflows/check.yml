@@ -1,0 +1,25 @@
+name: Check static site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify all sitemap destinations
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree
+          from urllib.parse import urlsplit
+          pages = [urlsplit(node.text).path.strip('/') for node in ElementTree.parse('sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+          assert len(set(pages)) == 62
+          for page in pages:
+              assert (Path(page) / 'index.html').is_file(), page
+          PY
