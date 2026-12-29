@@ -161,10 +161,12 @@ def build():
             value=re.sub(r'@font-face\s*\{[^}]*\}','',tag.text)
             if 'buyer-consent' not in value and 'cart-notification' not in value:styles.append('<style>'+value+'</style>')
         tag.decompose()
+    if route == '/':
+        styles=[x.replace("video {\nwidth: 90%;\n!max-width: 1200px;\nmax-height: 800px;\ndisplay: block;\nmargin: 0 auto;\nobject-fit: cover;\n#max-width: 1200px;\n}", 'video.home-hero { display:block; width:90%; max-width:none; height:auto; max-height:800px; margin:0 auto; object-fit:cover; object-position:center; }') for x in styles]
     layout(s)
     # Only the two pages with restored video get players. Keep other poster images.
     if route in ('/', '/pages/our-story'):
-        player = '<video aria-label="Cherish and Love" autoplay="" class="feature-film home-film" height="1200" loop="" muted="" playsinline="" poster="./web/4f4d8bdd1c964eedad9581ca4e8999df.thumbnail.0000000000-a660ba2b-720.webp" preload="metadata" src="./videos/home.mp4" width="900"></video>' if route == '/' else '<video aria-label="Our Story – Cherish and Love" autoplay="" class="feature-film story-film" controls="" height="720" loop="" muted="" playsinline="" poster="../../web/Thumbnail_Photo_2-24ac4288-1440.webp" preload="metadata" src="../../videos/our-story.mp4" width="1280"></video>'
+        player = '<video aria-label="Cherish and Love" autoplay="" class="home-hero" height="1200" loop="" muted="" playsinline="" poster="./web/4f4d8bdd1c964eedad9581ca4e8999df.thumbnail.0000000000-a660ba2b-720.webp" preload="metadata" src="./videos/home.mp4" width="900"></video>' if route == '/' else '<video aria-label="Our Story – Cherish and Love" autoplay="" class="feature-film story-film" controls="" height="720" loop="" muted="" playsinline="" poster="../../web/Thumbnail_Photo_2-24ac4288-1440.webp" preload="metadata" src="../../videos/our-story.mp4" width="1280"></video>'
         s.select_one('main img.poster').replace_with(fragment(player))
     url=BASE+route.strip('/')+('/' if route!='/' else '')
     s.head.clear()
