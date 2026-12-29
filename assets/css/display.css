@@ -9,7 +9,9 @@
 .phone{display:none}
 .poster{display:block;width:100%;height:auto;margin:1.6rem auto}
 main>.shopify-section .poster{max-height:75vh;object-fit:contain}
-main .poster.hero{width:90%;max-height:800px;height:clamp(360px,50vw,800px);object-fit:cover;object-position:center 50%;margin:0 auto}
+.feature-film{display:block;height:auto;object-fit:contain;margin:1.6rem auto}
+.home-film{width:min(90%,600px,60vh);aspect-ratio:3/4;margin:0 auto}
+.story-film{width:100%;aspect-ratio:16/9}
 #catalog{margin-block:6rem;scroll-margin-top:3rem}
 #catalog h2{text-align:center}
 #catalog [hidden]{display:none!important}

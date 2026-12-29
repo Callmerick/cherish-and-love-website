@@ -16,8 +16,16 @@ n=0
 for path in paths:
     s=BeautifulSoup((Path(path)/'index.html').read_text(),'html.parser')
     assert s.title and s.title.text.strip() and s.select_one('meta[name=description]')['content']
-    assert not s.select('form,iframe,video,script:not([src]),[onclick]')
+    assert not s.select('form,iframe,script:not([src]),[onclick]')
     urls=[s.select_one('meta[property="og:image"]')['content']]
+    film={'':'videos/home.mp4','pages/our-story/':'videos/our-story.mp4'}.get(path)
+    assert len(s.select('video')) == int(bool(film))
+    if film:
+        v=s.video
+        assert urljoin(base+path,v['src']) == base+film
+        assert v.has_attr('controls') and v.has_attr('playsinline')
+        assert (not path and v.has_attr('muted') and v.has_attr('autoplay')) or (path and not v.has_attr('autoplay'))
+        urls.append(v['poster'])
     urls.extend(t['src'] for t in s.select('[src]'))
     urls.extend(t['href'] for t in s.select('link[href]'))
     for t in s.select('img'):

@@ -35,7 +35,7 @@ with sync_playwright() as pw:
             if info[1] or info[2]>392:error((path,info[1],info[2]))
             links.update(info[3])
             assert (root/'images'/unquote(info[4].split('/')[-1])).is_file() and info[5] and t.title()!='Amazon'
-            assert not t.locator('form,video,iframe,[href*="/cart"],[href*="/account"],[href*="/checkout"]').count()
+            assert not t.locator('form,iframe,[href*="/cart"],[href*="/account"],[href*="/checkout"]').count()
             if path in items:
                 item=items[path]
                 assert t.locator('.product__title h1').inner_text().strip()==item['name']
