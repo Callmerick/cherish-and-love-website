@@ -23,8 +23,8 @@ for path in paths:
     if film:
         v=s.video
         assert urljoin(base+path,v['src']) == base+film
-        assert v.has_attr('controls') and v.has_attr('playsinline')
-        assert (not path and v.has_attr('muted') and v.has_attr('autoplay')) or (path and not v.has_attr('autoplay'))
+        assert all(v.has_attr(attr) for attr in ('playsinline','autoplay','muted','loop'))
+        assert v.has_attr('controls') == (path == 'pages/our-story/')
         urls.append(v['poster'])
     urls.extend(t['src'] for t in s.select('[src]'))
     urls.extend(t['href'] for t in s.select('link[href]'))
